@@ -27,8 +27,9 @@ def run_error_analysis():
 
     # Load artifacts
     test_df = pd.read_csv(os.path.join("data", "test.csv"))
-    pipe = FeaturePipeline.load(os.path.join("models", "feature_pipeline.joblib"))
-    model = joblib.load(os.path.join("models", "best_model.joblib"))
+    models_dir = "saved_models" if os.path.exists("saved_models") else "models"
+    pipe = FeaturePipeline.load(os.path.join(models_dir, "feature_pipeline.joblib"))
+    model = joblib.load(os.path.join(models_dir, "best_model.joblib"))
 
     X_test, meta_list = pipe.transform_dataframe(test_df, fit_scaler=False)
     preds_class = model.predict(X_test)

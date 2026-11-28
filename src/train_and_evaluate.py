@@ -31,7 +31,7 @@ from models import (
 )
 
 FIGURES_DIR = os.path.join("reports", "figures")
-MODELS_DIR = "models"
+MODELS_DIR = "saved_models"
 os.makedirs(FIGURES_DIR, exist_ok=True)
 os.makedirs(MODELS_DIR, exist_ok=True)
 

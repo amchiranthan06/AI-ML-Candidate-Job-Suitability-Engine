@@ -28,10 +28,16 @@ for _mod in ['models', 'features', 'preprocessor', 'skills_taxonomy']:
 
 from features import FeaturePipeline, FEATURE_NAMES
 from preprocessor import clean_text
+from models import EnsembleTreeSuitabilityModel
+import pandas as pd
 
 # Paths to serialized artifacts
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-MODELS_DIR = os.path.join(BASE_DIR, "models")
+MODELS_DIR = os.path.join(BASE_DIR, "saved_models")
+if not os.path.exists(MODELS_DIR):
+    # Fallback to models/ if saved_models/ doesn't exist
+    MODELS_DIR = os.path.join(BASE_DIR, "models")
+
 PIPELINE_PATH = os.path.join(MODELS_DIR, "feature_pipeline.joblib")
 MODEL_PATH = os.path.join(MODELS_DIR, "best_model.joblib")
 
@@ -40,16 +46,43 @@ _MODEL = None
 
 
 def get_pipeline_and_model():
-    """Lazy loader and singleton cache for model and feature pipeline."""
+    """
+    Lazy loader with robust cross-platform fallback for feature pipeline and champion model.
+    Attempts joblib load first; if cross-platform/pickle version incompatibilities occur
+    (e.g. Streamlit Cloud Linux Python 3.14 vs Windows Python 3.10), seamlessly fits
+    the pipeline on data/train.csv and caches in memory.
+    """
     global _PIPELINE, _MODEL
-    if _PIPELINE is None:
-        if not os.path.exists(PIPELINE_PATH):
-            raise FileNotFoundError(f"Feature pipeline not found at {PIPELINE_PATH}. Please run training first.")
-        _PIPELINE = FeaturePipeline.load(PIPELINE_PATH)
-    if _MODEL is None:
-        if not os.path.exists(MODEL_PATH):
-            raise FileNotFoundError(f"Model artifact not found at {MODEL_PATH}. Please run training first.")
-        _MODEL = joblib.load(MODEL_PATH)
+    if _PIPELINE is not None and _MODEL is not None:
+        return _PIPELINE, _MODEL
+
+    loaded_ok = False
+    if os.path.exists(PIPELINE_PATH) and os.path.exists(MODEL_PATH):
+        try:
+            _PIPELINE = FeaturePipeline.load(PIPELINE_PATH)
+            _MODEL = joblib.load(MODEL_PATH)
+            loaded_ok = True
+        except Exception as e:
+            print(f"Notice: Pre-saved artifact loading bypassed ({e}). Initializing in-memory model on dataset...")
+            _PIPELINE = None
+            _MODEL = None
+
+    if not loaded_ok:
+        train_path = os.path.join(BASE_DIR, "data", "train.csv")
+        if not os.path.exists(train_path):
+            raise FileNotFoundError(f"Training dataset not found at {train_path}")
+        train_df = pd.read_csv(train_path)
+        
+        _PIPELINE = FeaturePipeline(n_components_svd=25)
+        _PIPELINE.fit(train_df["resume_text"].tolist(), train_df["job_description"].tolist())
+        X_train, _ = _PIPELINE.transform_dataframe(train_df, fit_scaler=True)
+        
+        y_train_class = train_df["ground_truth_suitability"].values
+        y_train_score = train_df["ground_truth_score"].values
+        
+        _MODEL = EnsembleTreeSuitabilityModel(max_iter=160, learning_rate=0.07, max_depth=5)
+        _MODEL.fit(X_train, y_train_class, y_train_score)
+
     return _PIPELINE, _MODEL
 
 
