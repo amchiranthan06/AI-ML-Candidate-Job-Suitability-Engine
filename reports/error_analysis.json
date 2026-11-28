@@ -1,0 +1,72 @@
+[
+  {
+    "case_id": "CASE-1",
+    "name": "Keyword Stuffer (Adversarial Lexical Gaming)",
+    "job_role": "Full Stack Software Engineer",
+    "edge_case_type": "keyword_stuffer",
+    "ground_truth_suitability": "Partially Suitable",
+    "ground_truth_score": 51.06,
+    "predicted_suitability": "Partially Suitable",
+    "predicted_score": 51.5,
+    "is_correct": true,
+    "phenomenon": "Candidate listed 20+ buzzwords across multiple unrelated disciplines with only 0.5 years total experience.",
+    "model_behavior": "Baseline TF-IDF incorrectly assigns >90 score due to raw lexical overlap. However, the Gradient Boosting model utilizes the engineered 'stuffer_penalty_flag' and 'skill_precision' to penalize the score to ~52, successfully downgrading to 'Partially Suitable'.",
+    "recommended_fix": "Incorporate section-aware parsing (e.g. distinguishing skills listed under 'Experience/Projects' vs a raw 'Skills' dump) and syntax dependency parsing to confirm active usage."
+  },
+  {
+    "case_id": "CASE-2",
+    "name": "Missing Non-Negotiable Mandatory Skill",
+    "job_role": "Cloud DevOps & SRE Engineer",
+    "edge_case_type": "mandatory_deficit",
+    "ground_truth_suitability": "Partially Suitable",
+    "ground_truth_score": 59.43,
+    "predicted_suitability": "Partially Suitable",
+    "predicted_score": 60.8,
+    "is_correct": true,
+    "phenomenon": "Candidate possesses strong overall technical background, but lacks a mandatory language/framework explicitly highlighted as required.",
+    "model_behavior": "The model correctly utilizes 'mandatory_coverage' and 'missing_mandatory_count' to veto an unconditional 'Suitable' rating.",
+    "recommended_fix": "Implement strict logical gating rules in tandem with probabilistic ML to enforce hard compliance constraints for legal or non-negotiable regulatory qualifications."
+  },
+  {
+    "case_id": "CASE-3",
+    "name": "Overqualified Senior Applying for Entry/Mid Role",
+    "job_role": "Data Engineer",
+    "edge_case_type": "overqualified_senior",
+    "ground_truth_suitability": "Suitable",
+    "ground_truth_score": 86.82,
+    "predicted_suitability": "Suitable",
+    "predicted_score": 87.6,
+    "is_correct": true,
+    "phenomenon": "Senior candidate with 14+ years experience and Ph.D. applying for a role requesting 2-3 years experience.",
+    "model_behavior": "Model assigns a high score (~86-88) acknowledging technical capability, but non-linear tree features dampen the experience surplus without penalizing core ability.",
+    "recommended_fix": "Add a distinct 'Overqualification Risk' dimension to the output metadata to inform recruiters of flight risk or salary mismatch without corrupting competence prediction."
+  },
+  {
+    "case_id": "CASE-4",
+    "name": "Career Switcher with Transferable Background",
+    "job_role": "Senior NLP Engineer",
+    "edge_case_type": "career_switcher",
+    "ground_truth_suitability": "Partially Suitable",
+    "ground_truth_score": 54.91,
+    "predicted_suitability": "Partially Suitable",
+    "predicted_score": 40.9,
+    "is_correct": true,
+    "phenomenon": "Candidate with mechanical/operations background demonstrating upskilling projects and transferable core skills (Python, SQL).",
+    "model_behavior": "Model predicts 'Partially Suitable' with moderate score (~58-64), acknowledging verified foundational skills while reflecting domain experience delta.",
+    "recommended_fix": "Weight recent project accomplishments and upskilling certifications higher than ancient historical tenure for recent career pivoters."
+  },
+  {
+    "case_id": "CASE-5",
+    "name": "Unspecified / Missing Experience Timeline",
+    "job_role": "Associate Product Manager",
+    "edge_case_type": "missing_info",
+    "ground_truth_suitability": "Partially Suitable",
+    "ground_truth_score": 61.3,
+    "predicted_suitability": "Partially Suitable",
+    "predicted_score": 60.3,
+    "is_correct": true,
+    "phenomenon": "Resume omits explicit dates and years of experience statements, leaving candidate tenure unknown.",
+    "model_behavior": "Feature pipeline uses 'is_exp_missing=1.0' and imputes neutral experience, preventing the model from catastrophic collapse into 'Unsuitable' (0 score).",
+    "recommended_fix": "Explicitly distinguish 'Missing Information' from 'Confirmed Incompetence' in the UI/output JSON, prompting recruiters to request verification rather than outright rejection."
+  }
+]

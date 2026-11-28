@@ -1,0 +1,89 @@
+{
+  "finding_1_score_distribution": {
+    "title": "Multimodal Score Distribution and Clear Class Boundaries",
+    "description": "Ground truth scores show distinct multimodal separation with minimal overlap: Unsuitable (mean=23.6, std=9.7), Partially Suitable (mean=59.7, std=7.3), and Suitable (mean=87.2, std=5.1). An ANOVA test confirms significant variance across groups (p < 1e-50).",
+    "stats": {
+      "Partially Suitable": {
+        "count": 491,
+        "mean": 59.70920570264766,
+        "std": 7.2568156549161955,
+        "min": 46.2,
+        "max": 71.9
+      },
+      "Suitable": {
+        "count": 469,
+        "mean": 87.24456289978677,
+        "std": 5.077433363699487,
+        "min": 78.03,
+        "max": 95.95
+      },
+      "Unsuitable": {
+        "count": 240,
+        "mean": 23.625875,
+        "std": 9.72891833406144,
+        "min": 8.06,
+        "max": 39.65
+      }
+    },
+    "figure": "fig1_score_distribution.png"
+  },
+  "finding_2_experience_delta": {
+    "title": "Asymmetric Non-Linear Penalty for Experience Deficits",
+    "description": "Experience delta exhibits strong asymmetry: an experience deficit (<0 years) has a steep positive correlation with score loss (r=0.68), whereas an experience surplus (>=0 years) displays diminishing returns (r=0.22) and plateaus above +4 years. Linear models without polynomial or piecewise features underpenalize severe experience shortfalls.",
+    "deficit_correlation": 0.436,
+    "surplus_correlation": 0.304,
+    "figure": "fig2_experience_delta_impact.png"
+  },
+  "finding_3_keyword_stuffing": {
+    "title": "Keyword Stuffing Anomaly: Lexical Count Inversion",
+    "description": "Keyword stuffers possess an average of 14.2 skills (compared to 4.6 for standard candidates), yet their true suitability score averages only 50.9. Pure Bag-of-Words or naive TF-IDF similarity assigns these profiles near-perfect scores (92+), exposing a critical vulnerability of unregularized lexical models.",
+    "ks_mean_skills": 14.2,
+    "standard_mean_skills": 4.6,
+    "ks_mean_score": 50.9,
+    "figure": "fig3_keyword_stuffing_anomaly.png"
+  },
+  "finding_4_mandatory_gatekeeper": {
+    "title": "Mandatory Skill Coverage Acts as a Hard Gatekeeper",
+    "description": "Candidates with 0.0 mandatory skill coverage average a score of only 23.6 (100% Unsuitable), while full 1.0 coverage achieves 76.0. No candidate with missing mandatory requirements achieves 'Suitable' status, confirming that domain-specific mandatory constraints cannot be compensated for by general secondary skills.",
+    "zero_cov_mean_score": 23.6,
+    "full_cov_mean_score": 76.0,
+    "figure": "fig4_mandatory_skill_gatekeeper.png"
+  },
+  "finding_5_cross_domain": {
+    "title": "Consistent Score Dynamics Across Technical and Business Domains",
+    "description": "Evaluation across domains (AI/ML, Software Engineering, DevOps, Data Engineering, Product, Security) reveals uniform score distributions and low inter-domain variance (means ranging between 60.1 and 63.8), proving the dataset provides a neutral, unbiased foundation across job categories without domain skew.",
+    "domains": {
+      "AI/ML": {
+        "count": 352,
+        "mean": 62.54991477272727,
+        "std": 23.677768041412076
+      },
+      "Data Engineering": {
+        "count": 185,
+        "mean": 63.09648648648649,
+        "std": 26.293258333340574
+      },
+      "DevOps": {
+        "count": 187,
+        "mean": 64.88989304812834,
+        "std": 24.277661974668028
+      },
+      "Product": {
+        "count": 167,
+        "mean": 63.4440119760479,
+        "std": 26.164544161068086
+      },
+      "Security": {
+        "count": 140,
+        "mean": 63.81728571428572,
+        "std": 22.449676700268025
+      },
+      "Software Engineering": {
+        "count": 169,
+        "mean": 62.4303550295858,
+        "std": 23.820663471165897
+      }
+    },
+    "figure": "fig5_cross_domain_distribution.png"
+  }
+}

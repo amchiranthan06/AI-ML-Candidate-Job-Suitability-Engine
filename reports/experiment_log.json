@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "Model": "Baseline (Heuristic TF-IDF)",
+      "Accuracy": 0.5667,
+      "Precision_Macro": 0.5836,
+      "Recall_Macro": 0.6377,
+      "F1_Macro": 0.5753,
+      "F1_Weighted": 0.5475,
+      "ROC_AUC": 0.7474,
+      "Score_MAE": 17.782,
+      "Score_RMSE": 22.278,
+      "Score_R2": 0.1825
+    },
+    {
+      "Model": "Model 1 (Regularized Linear)",
+      "Accuracy": 0.9083,
+      "Precision_Macro": 0.9166,
+      "Recall_Macro": 0.9203,
+      "F1_Macro": 0.9184,
+      "F1_Weighted": 0.9081,
+      "ROC_AUC": 0.9882,
+      "Score_MAE": 9.734,
+      "Score_RMSE": 12.2,
+      "Score_R2": 0.7548
+    },
+    {
+      "Model": "Model 2 (Gradient Boosting)",
+      "Accuracy": 0.925,
+      "Precision_Macro": 0.9398,
+      "Recall_Macro": 0.9234,
+      "F1_Macro": 0.9307,
+      "F1_Weighted": 0.9254,
+      "ROC_AUC": 0.99,
+      "Score_MAE": 7.913,
+      "Score_RMSE": 10.343,
+      "Score_R2": 0.8238
+    },
+    {
+      "Model": "Model 3 (Neural Network MLP)",
+      "Accuracy": 0.9083,
+      "Precision_Macro": 0.9211,
+      "Recall_Macro": 0.9165,
+      "F1_Macro": 0.9186,
+      "F1_Weighted": 0.9085,
+      "ROC_AUC": 0.9862,
+      "Score_MAE": 8.633,
+      "Score_RMSE": 11.151,
+      "Score_R2": 0.7952
+    }
+  ],
+  "cv_f1_mean": 0.9381,
+  "cv_f1_std": 0.0173,
+  "top_features": {
+    "skill_exp_interaction": 0.1274498258684268,
+    "svd_semantic_sim": 0.12075432239567721,
+    "tfidf_char_sim": 0.11835372355845765,
+    "candidate_degree_level": 0.11742936826068458,
+    "tfidf_word_sim": 0.10646726878241825,
+    "skill_recall": 0.06018945312328105,
+    "exp_delta": 0.05239638074824552,
+    "mandatory_coverage": 0.051963419222896386,
+    "candidate_exp": 0.045199322925621975,
+    "exp_surplus": 0.03680863795936399,
+    "exp_deficit": 0.032837734364906064,
+    "skill_precision": 0.028526896169959532,
+    "skill_jaccard": 0.028265666959748494,
+    "missing_mandatory_count": 0.020976126372565754,
+    "degree_gap": 0.018976900905770203,
+    "required_exp": 0.0175582621350597,
+    "meets_education": 0.007920323931379236,
+    "required_degree_level": 0.007761503818767774,
+    "stuffer_penalty_flag": 0.000164862496769932,
+    "is_exp_missing": 0.0
+  }
+}
