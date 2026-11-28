@@ -12,7 +12,20 @@ import json
 import joblib
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(__file__))
+SRC_DIR = os.path.dirname(os.path.abspath(__file__))
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
+
+# Ensure modules are registered in sys.modules to prevent name collisions with the 'models/' folder during unpickling
+import importlib.util
+for _mod in ['models', 'features', 'preprocessor', 'skills_taxonomy']:
+    _mod_path = os.path.join(SRC_DIR, f'{_mod}.py')
+    if os.path.exists(_mod_path):
+        _spec = importlib.util.spec_from_file_location(_mod, _mod_path)
+        _m = importlib.util.module_from_spec(_spec)
+        sys.modules[_mod] = _m
+        _spec.loader.exec_module(_m)
+
 from features import FeaturePipeline, FEATURE_NAMES
 from preprocessor import clean_text
 
