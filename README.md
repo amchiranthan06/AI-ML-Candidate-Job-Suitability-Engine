@@ -3,8 +3,10 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Streamlit UI](https://img.shields.io/badge/UI-Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Streamlit UI](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-FF4B4B?style=flat&logo=streamlit&logoColor=white)](https://ai-ml-candidate-job-suitability-engine-iuwq6xarjgyzecvjguybze.streamlit.app/)
 [![Scikit-Learn](https://img.shields.io/badge/ML-Scikit--Learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+
+> 🌐 **Live Web Application:** [https://ai-ml-candidate-job-suitability-engine-iuwq6xarjgyzecvjguybze.streamlit.app/](https://ai-ml-candidate-job-suitability-engine-iuwq6xarjgyzecvjguybze.streamlit.app/)
 
 ---
 
